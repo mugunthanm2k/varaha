@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cinzel", ui-serif, Georgia, serif;
+
+  --color-maroon-950: #14040a;
+  --color-maroon-900: #1f060e;
+  --color-maroon-800: #330b17;
+  --color-maroon-700: #4d1122;
+  --color-maroon-600: #6e1a31;
+
+  --color-gold-300: #f6dc93;
+  --color-gold-400: #e9bf5d;
+  --color-gold-500: #d4a22f;
+  --color-gold-600: #b27f17;
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-spin-slow: spin 60s linear infinite;
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-maroon-950 font-sans text-stone-200 antialiased;
+    background-image:
+      radial-gradient(50rem 35rem at 90% -5%, rgb(212 162 47 / 0.14), transparent 60%),
+      radial-gradient(45rem 30rem at -10% 20%, rgb(110 26 49 / 0.45), transparent 60%);
+    background-attachment: fixed;
+  }
+  ::selection { background: var(--color-gold-400); color: #14040a; }
+}
+
+@utility container-x {
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400;
+}
+@utility btn-gold {
+  @apply btn bg-linear-to-r from-gold-300 via-gold-400 to-gold-600 text-maroon-950 shadow-lg shadow-gold-500/20 hover:-translate-y-0.5;
+}
+@utility btn-outline {
+  @apply btn border border-gold-400/40 bg-white/5 text-gold-300 hover:border-gold-400 hover:bg-gold-400/10;
+}
+@utility gold-text {
+  @apply bg-linear-to-r from-gold-300 via-gold-400 to-gold-600 bg-clip-text text-transparent;
+}
+@utility card {
+  @apply rounded-2xl border border-gold-400/15 bg-maroon-800/50 backdrop-blur;
+}
+@utility field {
+  @apply w-full rounded-xl border border-gold-400/20 bg-maroon-900/70 px-4 py-3 text-sm text-white placeholder:text-stone-500 focus:border-gold-400 focus:outline-none;
+}
